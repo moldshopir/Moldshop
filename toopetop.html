@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mold shopir — فروشگاه وسایل کار با رزین</title>
+  <style>
+    :root{
+      --bg:#0b0f14; --card:#121821; --muted:#8aa0b2; --text:#e9eef3;
+      --accent:#4cc9f0; --accent2:#b5179e; --shadow:0 10px 30px rgba(0,0,0,.25);
+      --radius:16px;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:"Vazirmatn",system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text)}
+    a{text-decoration:none;color:inherit}
+    .container{max-width:1280px;margin:0 auto;padding:0 20px}
+    .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.7rem 1rem;border-radius:999px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-weight:700;border:none;cursor:pointer;box-shadow:var(--shadow)}
+    .btn.ghost{background:transparent;border:1px solid #ffffff2a;color:var(--text)}
+    .btn.small{font-size:.9rem;padding:.5rem .9rem}
+
+    /* Header */
+    header{position:sticky;top:0;backdrop-filter:saturate(180%) blur(10px);background:#00000077;border-bottom:1px solid #ffffff18;z-index:50}
+    .nav{display:flex;align-items:center;justify-content:space-between;min-height:112px;padding:1rem 0;flex-wrap:wrap;gap:1rem}
+    .brand{display:flex;align-items:center;gap:.6rem;font-weight:900;font-size:1.35rem}
+    .brand .logo{inline-size:46px;block-size:46px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:var(--shadow)}
+    .actions{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+    .search-bar{flex:1;display:flex;justify-content:center}
+    .search-bar input{width:100%;max-width:480px;padding:.8rem 1.2rem;border-radius:999px;border:1px solid #ffffff2a;background:#1c2430;color:var(--text);font-size:1rem}
+    .search-bar input::placeholder{color:var(--muted)}
+
+    /* Hero */
+    .hero{padding:72px 0 24px}
+    .hero h1{font-size:clamp(24px,5vw,40px);margin:0}
+    .hero p{color:var(--muted);margin:.8rem 0 1.2rem;max-width:720px}
+
+    /* Filter + Product grid */
+    .filters{margin-bottom:1rem;display:flex;gap:.5rem;flex-wrap:wrap}
+    .filters button{background:#1c2430;border:none;color:var(--text);padding:.5rem 1rem;border-radius:20px;cursor:pointer}
+    .filters button.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff}
+
+    .section-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:.5rem}
+    .cards{display:grid;grid-template-columns:repeat(7,1fr);gap:12px}
+    @media (max-width:1400px){.cards{grid-template-columns:repeat(6,1fr)}}
+    @media (max-width:1200px){.cards{grid-template-columns:repeat(5,1fr)}}
+    @media (max-width:992px){.cards{grid-template-columns:repeat(4,1fr)}}
+    @media (max-width:768px){.cards{grid-template-columns:repeat(3,1fr)}}
+    @media (max-width:560px){.cards{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:380px){.cards{grid-template-columns:1fr}}
+
+    .card{background:var(--card);border:1px solid #ffffff18;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;cursor:pointer;transition:transform .2s;font-size:.75rem}
+    .card:hover{transform:translateY(-3px)}
+    .card .img{aspect-ratio:1/1;object-fit:cover;width:100%}
+    .card .body{padding:.45rem}
+    .card h3{font-size:.8rem;margin:.15rem 0}
+    .price{font-weight:700;font-size:.75rem}
+
+    /* Pagination */
+    .pagination{margin:2rem 0;display:flex;justify-content:center;gap:.5rem}
+    .pagination button{background:#1c2430;border:none;color:var(--text);padding:.5rem 1rem;border-radius:10px;cursor:pointer}
+    .pagination button.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff}
+
+    /* Modal */
+    .modal{position:fixed;inset:0;background:#000000cc;display:none;align-items:center;justify-content:center;z-index:100}
+    .modal.active{display:flex}
+    .modal-content{background:var(--card);border-radius:var(--radius);max-width:640px;width:92%;box-shadow:var(--shadow);overflow:hidden;animation:fadeIn .25s ease}
+    @keyframes fadeIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+    .modal-header{display:flex;justify-content:space-between;align-items:center;padding:1rem;border-bottom:1px solid #ffffff22}
+    .modal-body{padding:1rem}
+    .close{cursor:pointer;font-size:1.25rem}
+    .modal-footer{padding:1rem;border-top:1px solid #ffffff22;display:flex;justify-content:flex-end}
+
+    /* Slider */
+    .slider{position:relative;overflow:hidden;border-radius:var(--radius)}
+    .slides{display:flex;transition:.4s ease}
+    .slides img{width:100%;flex-shrink:0;object-fit:cover}
+    .slider-btn{position:absolute;top:50%;transform:translateY(-50%);background:#00000088;color:#fff;border:none;border-radius:50%;width:36px;height:36px;cursor:pointer}
+    .slider-btn.prev{left:8px}
+    .slider-btn.next{right:8px}
+
+    /* Cart */
+    #cartPanel{position:fixed;right:0;top:0;width:380px;max-width:95%;height:100%;background:var(--card);box-shadow:var(--shadow);transform:translateX(100%);transition:.3s;z-index:120;display:flex;flex-direction:column}
+    #cartPanel.active{transform:translateX(0)}
+    #cartPanel header{padding:1rem;border-bottom:1px solid #ffffff22;display:flex;justify-content:space-between;align-items:center}
+    #cartItems{flex:1;overflow:auto;padding:1rem;display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem}
+    .cart-item{background:#1b2230;border-radius:var(--radius);padding:.5rem;display:flex;flex-direction:column;align-items:center;font-size:.75rem;position:relative;min-height:150px;max-height:150px}
+    .cart-item img{width:100%;border-radius:var(--radius);margin-bottom:.4rem;height:70px;object-fit:cover}
+    .cart-item .remove{position:absolute;top:6px;left:6px;cursor:pointer;color:#ef4444;font-size:1.1rem;font-weight:900}
+    #cartSummary{padding:1rem;border-top:1px solid #ffffff22}
+
+    /* Footer */
+    footer{border-top:1px solid #ffffff18;margin-top:40px}
+    .footer{display:grid;grid-template-columns:1fr 1fr;gap:1rem;padding:24px 0}
+    @media (max-width:620px){.footer{grid-template-columns:1fr}}
+    .muted{color:var(--muted)}
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#"><span class="logo"></span><span>Mold shopir</span></a>
+      <div class="search-bar"><input id="searchInput" placeholder="جستجو محصول..." /></div>
+      <div class="actions">
+        <a href="https://www.instagram.com/fatimahresin?igsh=MW9ubGx5azB0M3p1bg==" target="_blank" class="btn ghost small">صفحه آموزشی</a>
+        <button class="btn small" id="cartBtn">سبد خرید</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero container">
+    <h1>فروشگاه آنلاین وسایل کار با رزین</h1>
+    <p>انواع رزین، قالب‌ها، رنگ‌ها و ابزار مورد نیاز برای هنر رزین را با بهترین قیمت از ما تهیه کنید.</p>
+  </section>
+
+  <!-- Filter + Products -->
+  <section class="container">
+    <div class="section-head">
+      <h2>محصولات</h2>
+    </div>
+    <div class="filters" id="filters"></div>
+    <div class="cards" id="productGrid"></div>
+    <div class="pagination" id="pagination"></div>
+  </section>
+  <!-- Modal -->
+  <div class="modal" id="productModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modalTitle"></h3>
+        <span class="close" id="closeModal">&times;</span>
+      </div>
+      <div class="modal-body">
+        <div class="slider">
+          <div class="slides" id="modalSlides"></div>
+          <button class="slider-btn prev" id="prevSlide">&#10094;</button>
+          <button class="slider-btn next" id="nextSlide">&#10095;</button>
+        </div>
+        <p id="modalDesc" style="margin-top:1rem"></p>
+        <p id="modalPrice" style="font-weight:700"></p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn" id="addToCartBtn">افزودن به سبد خرید</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart -->
+  <aside id="cartPanel">
+    <header>
+      <h3>سبد خرید</h3>
+      <span class="close" id="closeCart">&times;</span>
+    </header>
+    <div id="cartItems"></div>
+    <div id="cartSummary">
+      <p>مجموع: <span id="cartTotal">0</span> تومان</p>
+      <button class="btn" style="width:100%">پرداخت</button>
+    </div>
+  </aside>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer">
+      <div class="brand"><span class="logo"></span><span>Mold shopir</span></div>
+      <div>
+        <a href="https://www.instagram.com/moldshopir?igsh=M3NiejJ1YTdwMzB6" 
+           target="_blank" class="muted">
+          Instagram: @moldshopir
+        </a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    const products = [
+      // --- دسته قالب‌ها ---
+      {id:1, title:"قالب دایره‌ای کوچک", price:45000, category:"قالب", img:"https://via.placeholder.com/300x300?text=قالب+دایره"},
+      {id:2, title:"قالب مربعی", price:55000, category:"قالب", img:"https://via.placeholder.com/300x300?text=قالب+مربع"},
+      {id:3, title:"قالب قلبی", price:65000, category:"قالب", img:"https://via.placeholder.com/300x300?text=قالب+قلب"},
+      {id:4, title:"قالب ستاره‌ای", price:70000, category:"قالب", img:"https://via.placeholder.com/300x300?text=قالب+ستاره"},
+      {id:5, title:"قالب اشک", price:72000, category:"قالب", img:"https://via.placeholder.com/300x300?text=قالب+اشک"},
+      {id:6, title:"قالب بیضی", price:73000, category:"قالب", img:"https://via.placeholder.com/300x300?text=قالب+بیضی"},
+      {id:7, title:"قالب مستطیل", price:74000, category:"قالب", img:"https://via.placeholder.com/300x300?text=قالب+مستطیل"},
+      {id:8, title:"قالب مثلثی", price:75000, category:"قالب", img:"https://via.placeholder.com/300x300?text=قالب+مثلث"},
+
+      // --- دسته رزین ---
+      {id:9, title:"رزین شفاف ۱ کیلویی", price:250000, category:"رزین", img:"https://via.placeholder.com/300x300?text=رزین+۱کیلویی"},
+      {id:10, title:"رزین شفاف ۵۰۰ گرمی", price:140000, category:"رزین", img:"https://via.placeholder.com/300x300?text=رزین+۵۰۰"},
+      {id:11, title:"رزین ضدخش", price:180000, category:"رزین", img:"https://via.placeholder.com/300x300?text=رزین+ضدخش"},
+      {id:12, title:"رزین سریع خشک", price:200000, category:"رزین", img:"https://via.placeholder.com/300x300?text=رزین+خشک"},
+      {id:13, title:"رزین دوجزئی", price:220000, category:"رزین", img:"https://via.placeholder.com/300x300?text=رزین+۲جزئی"},
+      {id:14, title:"رزین اپوکسی", price:270000, category:"رزین", img:"https://via.placeholder.com/300x300?text=رزین+اپوکسی"},
+      {id:15, title:"رزین کریستالی", price:300000, category:"رزین", img:"https://via.placeholder.com/300x300?text=رزین+کریستالی"},
+      {id:16, title:"رزین شفاف UV", price:320000, category:"رزین", img:"https://via.placeholder.com/300x300?text=رزین+UV"},
+
+      // --- دسته رنگ‌ها ---
+      {id:17, title:"رنگ آبی رزین", price:35000, category:"رنگ", img:"https://via.placeholder.com/300x300?text=رنگ+آبی"},
+      {id:18, title:"رنگ قرمز رزین", price:35000, category:"رنگ", img:"https://via.placeholder.com/300x300?text=رنگ+قرمز"},
+      {id:19, title:"رنگ زرد رزین", price:35000, category:"رنگ", img:"https://via.placeholder.com/300x300?text=رنگ+زرد"},
+      {id:20, title:"رنگ مشکی رزین", price:35000, category:"رنگ", img:"https://via.placeholder.com/300x300?text=رنگ+مشکی"},
+      {id:21, title:"رنگ سفید رزین", price:35000, category:"رنگ", img:"https://via.placeholder.com/300x300?text=رنگ+سفید"},
+      {id:22, title:"رنگ سبز رزین", price:35000, category:"رنگ", img:"https://via.placeholder.com/300x300?text=رنگ+سبز"},
+      {id:23, title:"رنگ طلایی رزین", price:40000, category:"رنگ", img:"https://via.placeholder.com/300x300?text=رنگ+طلایی"},
+      {id:24, title:"رنگ نقره‌ای رزین", price:40000, category:"رنگ", img:"https://via.placeholder.com/300x300?text=رنگ+نقره‌ای"},
+
+      // --- دسته ابزار ---
+      {id:25, title:"همزن چوبی", price:10000, category:"ابزار", img:"https://via.placeholder.com/300x300?text=همزن"},
+      {id:26, title:"لیوان اندازه‌گیری", price:20000, category:"ابزار", img:"https://via.placeholder.com/300x300?text=لیوان"},
+      {id:27, title:"دستکش یکبارمصرف", price:15000, category:"ابزار", img:"https://via.placeholder.com/300x300?text=دستکش"},
+      {id:28, title:"چسب حرارتی", price:30000, category:"ابزار", img:"https://via.placeholder.com/300x300?text=چسب"},
+      {id:29, title:"پولیش رزین", price:45000, category:"ابزار", img:"https://via.placeholder.com/300x300?text=پولیش"},
+      {id:30, title:"هیتر دستی", price:150000, category:"ابزار", img:"https://via.placeholder.com/300x300?text=هیتر"},
+      {id:31, title:"ترازو دیجیتال", price:180000, category:"ابزار", img:"https://via.placeholder.com/300x300?text=ترازو"},
+      {id:32, title:"ابزار حکاکی", price:100000, category:"ابزار", img:"https://via.placeholder.com/300x300?text=حکاکی"}
+    ];
+
+    const categories = ["همه","قالب","رزین","رنگ","ابزار"];
+    const filtersEl = document.getElementById("filters");
+    const productGrid = document.getElementById("productGrid");
+    const paginationEl = document.getElementById("pagination");
+    const searchInput = document.getElementById("searchInput");
+
+    let activeCategory = "همه";
+    let currentPage = 1;
+    const perPage = 8;
+
+    function renderFilters(){
+      filtersEl.innerHTML = "";
+      categories.forEach(cat=>{
+        const btn = document.createElement("button");
+        btn.textContent = cat;
+        btn.classList.toggle("active",cat===activeCategory);
+        btn.onclick=()=>{activeCategory=cat;currentPage=1;renderProducts();}
+        filtersEl.appendChild(btn);
+      });
+    }
+
+    function renderProducts(){
+      let filtered = products.filter(p=>activeCategory==="همه" || p.category===activeCategory);
+      if(searchInput.value.trim()){
+        filtered = filtered.filter(p=>p.title.includes(searchInput.value.trim()));
+      }
+
+      const totalPages = Math.ceil(filtered.length/perPage);
+      if(currentPage>totalPages) currentPage=1;
+
+      const start = (currentPage-1)*perPage;
+      const items = filtered.slice(start,start+perPage);
+
+      productGrid.innerHTML = items.map(p=>`
+        <div class="card" onclick="openModal(${p.id})">
+          <img class="img" src="${p.img}" alt="${p.title}" />
+          <div class="body">
+            <h3>${p.title}</h3>
+            <p class="price">${p.price.toLocaleString()} تومان</p>
+          </div>
+        </div>
+      `).join("");
+
+      paginationEl.innerHTML = "";
+      for(let i=1;i<=totalPages;i++){
+        const btn=document.createElement("button");
+        btn.textContent=i;
+        btn.classList.toggle("active",i===currentPage);
+        btn.onclick=()=>{currentPage=i;renderProducts();}
+        paginationEl.appendChild(btn);
+      }
+    }
+
+    searchInput.addEventListener("input",()=>{currentPage=1;renderProducts();});
+
+    // Modal
+    const modal=document.getElementById("productModal");
+    const modalTitle=document.getElementById("modalTitle");
+    const modalDesc=document.getElementById("modalDesc");
+    const modalPrice=document.getElementById("modalPrice");
+    const modalSlides=document.getElementById("modalSlides");
+    const addToCartBtn=document.getElementById("addToCartBtn");
+    let currentProduct=null;
+    let currentSlide=0;
+
+    function openModal(id){
+      const p=products.find(x=>x.id===id);
+      if(!p) return;
+      currentProduct=p;
+      modalTitle.textContent=p.title;
+      modalDesc.textContent="توضیحات مربوط به "+p.title;
+      modalPrice.textContent=p.price.toLocaleString()+" تومان";
+      modalSlides.innerHTML=`<img src="${p.img}" alt="${p.title}"/>`;
+      modal.classList.add("active");
+    }
+    document.getElementById("closeModal").onclick=()=>modal.classList.remove("active");
+
+    // Cart
+    const cartPanel=document.getElementById("cartPanel");
+    const cartBtn=document.getElementById("cartBtn");
+    const closeCart=document.getElementById("closeCart");
+    const cartItems=document.getElementById("cartItems");
+    const cartTotal=document.getElementById("cartTotal");
+    let cart=[];
+
+    cartBtn.onclick=()=>cartPanel.classList.add("active");
+    closeCart.onclick=()=>cartPanel.classList.remove("active");
+
+    addToCartBtn.onclick=()=>{
+      if(!currentProduct) return;
+      cart.push(currentProduct);
+      renderCart();
+      modal.classList.remove("active");
+    }
+
+    function renderCart(){
+      cartItems.innerHTML="";
+      cart.forEach((p,i)=>{
+        const div=document.createElement("div");
+        div.className="cart-item";
+        div.innerHTML=`
+          <span class="remove" onclick="removeCart(${i})">&times;</span>
+          <img src="${p.img}" alt="${p.title}">
+          <div>${p.title}</div>
+          <div class="price">${p.price.toLocaleString()} تومان</div>
+        `;
+        cartItems.appendChild(div);
+      });
+      const total=cart.reduce((sum,p)=>sum+p.price,0);
+      cartTotal.textContent=total.toLocaleString();
+    }
+    window.removeCart=(i)=>{cart.splice(i,1);renderCart();}
+
+    // Init
+    renderFilters();
+    renderProducts();
+  </script>
+</body>
+</html>
